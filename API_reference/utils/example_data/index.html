@@ -1752,6 +1752,62 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label=" example_data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#geograypher.utils.example_data-classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Classes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#geograypher.utils.example_data-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Functions:
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Functions:">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#geograypher.utils.example_data.create_camera_poses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;create_camera_poses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#geograypher.utils.example_data.create_camera_set" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;create_camera_set
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -1811,6 +1867,62 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label=" example_data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#geograypher.utils.example_data-classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Classes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#geograypher.utils.example_data-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Functions:
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Functions:">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#geograypher.utils.example_data.create_camera_poses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;create_camera_poses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#geograypher.utils.example_data.create_camera_set" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;create_camera_set
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -1869,8 +1981,420 @@
 
 
 
+<h3 id="geograypher.utils.example_data-classes">Classes<a href="#geograypher.utils.example_data-classes" class="headerlink" title="Permanent link">&para;</a></h3>
+<h3 id="geograypher.utils.example_data-functions">Functions:<a href="#geograypher.utils.example_data-functions" class="headerlink" title="Permanent link">&para;</a></h3>
+
+<div class="doc doc-object doc-function">
 
 
+<h4 id="geograypher.utils.example_data.create_camera_poses" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-function"></code>            <code class="highlight language-python"><span class="n">create_camera_poses</span><span class="p">(</span><span class="n">height</span><span class="o">=</span><span class="n">CAM_HEIGHT</span><span class="p">,</span> <span class="n">dist_from_center</span><span class="o">=</span><span class="n">CAM_DIST_FROM_CENTER</span><span class="p">,</span> <span class="n">pitch</span><span class="o">=</span><span class="n">CAM_PITCH</span><span class="p">)</span></code>
+
+<a href="#geograypher.utils.example_data.create_camera_poses" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Create poses for one nadir camera above the origin and four oblique cameras, one on each
+side of the origin. The oblique cameras face horizontally toward the origin and are tilted down
+by the pitch. They aim exactly at the origin when pitch=225 and height == dist_from_center.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>height</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Height of all cameras above the ground. Defaults to CAM_HEIGHT.</p>
+              </div>
+            </td>
+            <td>
+                  <code><span title="geograypher.utils.example_data.CAM_HEIGHT">CAM_HEIGHT</span></code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>dist_from_center</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Horizontal distance of the oblique cameras from the
+origin. Defaults to CAM_DIST_FROM_CENTER.</p>
+              </div>
+            </td>
+            <td>
+                  <code><span title="geograypher.utils.example_data.CAM_DIST_FROM_CENTER">CAM_DIST_FROM_CENTER</span></code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>pitch</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Pitch of the oblique cameras in degrees, in the "ZXY" euler
+convention used by <code>create_camera_set</code>. 180 points straight down. Defaults to CAM_PITCH.</p>
+              </div>
+            </td>
+            <td>
+                  <code><span title="geograypher.utils.example_data.CAM_PITCH">CAM_PITCH</span></code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+<th>Name</th>          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+<td><code>tuple</code></td>            <td>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>(r_vecs, t_vecs), each a tuple with one 3-element tuple per camera, in the order:
+nadir, +Y, +X, -X, -Y.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>geograypher/utils/example_data.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-23">23</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-24">24</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-25">25</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-26">26</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-27">27</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-28">28</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-29">29</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-30">30</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-31">31</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-32">32</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-33">33</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-34">34</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-35">35</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-36">36</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-37">37</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-38">38</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-39">39</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-40">40</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-41">41</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-42">42</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-43">43</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-44">44</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-45">45</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-46">46</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-47">47</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-48">48</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-49">49</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-50">50</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-51">51</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-52">52</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-53">53</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-54">54</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-55">55</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-56">56</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-57">57</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-23" name="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-23"></a><span class="k">def</span><span class="w"> </span><span class="nf">create_camera_poses</span><span class="p">(</span>
+<a id="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-24" name="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-24"></a>    <span class="n">height</span><span class="o">=</span><span class="n">CAM_HEIGHT</span><span class="p">,</span> <span class="n">dist_from_center</span><span class="o">=</span><span class="n">CAM_DIST_FROM_CENTER</span><span class="p">,</span> <span class="n">pitch</span><span class="o">=</span><span class="n">CAM_PITCH</span>
+<a id="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-25" name="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-25"></a><span class="p">):</span>
+<a id="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-26" name="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-26"></a><span class="w">    </span><span class="sd">"""Create poses for one nadir camera above the origin and four oblique cameras, one on each</span>
+<a id="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-27" name="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-27"></a><span class="sd">    side of the origin. The oblique cameras face horizontally toward the origin and are tilted down</span>
+<a id="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-28" name="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-28"></a><span class="sd">    by the pitch. They aim exactly at the origin when pitch=225 and height == dist_from_center.</span>
+<a id="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-29" name="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-29"></a>
+<a id="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-30" name="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-30"></a><span class="sd">    Args:</span>
+<a id="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-31" name="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-31"></a><span class="sd">        height (float, optional): Height of all cameras above the ground. Defaults to CAM_HEIGHT.</span>
+<a id="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-32" name="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-32"></a><span class="sd">        dist_from_center (float, optional): Horizontal distance of the oblique cameras from the</span>
+<a id="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-33" name="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-33"></a><span class="sd">            origin. Defaults to CAM_DIST_FROM_CENTER.</span>
+<a id="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-34" name="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-34"></a><span class="sd">        pitch (float, optional): Pitch of the oblique cameras in degrees, in the "ZXY" euler</span>
+<a id="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-35" name="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-35"></a><span class="sd">            convention used by `create_camera_set`. 180 points straight down. Defaults to CAM_PITCH.</span>
+<a id="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-36" name="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-36"></a>
+<a id="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-37" name="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-37"></a><span class="sd">    Returns:</span>
+<a id="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-38" name="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-38"></a><span class="sd">        tuple: (r_vecs, t_vecs), each a tuple with one 3-element tuple per camera, in the order:</span>
+<a id="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-39" name="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-39"></a><span class="sd">            nadir, +Y, +X, -X, -Y.</span>
+<a id="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-40" name="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-40"></a><span class="sd">    """</span>
+<a id="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-41" name="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-41"></a>    <span class="c1"># Camera locations: nadir at the origin, then one oblique camera on each side</span>
+<a id="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-42" name="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-42"></a>    <span class="n">t_vecs</span> <span class="o">=</span> <span class="p">(</span>
+<a id="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-43" name="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-43"></a>        <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">height</span><span class="p">),</span>
+<a id="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-44" name="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-44"></a>        <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">dist_from_center</span><span class="p">,</span> <span class="n">height</span><span class="p">),</span>
+<a id="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-45" name="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-45"></a>        <span class="p">(</span><span class="n">dist_from_center</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">height</span><span class="p">),</span>
+<a id="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-46" name="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-46"></a>        <span class="p">(</span><span class="o">-</span><span class="n">dist_from_center</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">height</span><span class="p">),</span>
+<a id="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-47" name="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-47"></a>        <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">dist_from_center</span><span class="p">,</span> <span class="n">height</span><span class="p">),</span>
+<a id="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-48" name="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-48"></a>    <span class="p">)</span>
+<a id="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-49" name="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-49"></a>    <span class="c1"># Rotations: the first angle is the yaw that turns each oblique camera toward the origin</span>
+<a id="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-50" name="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-50"></a>    <span class="n">r_vecs</span> <span class="o">=</span> <span class="p">(</span>
+<a id="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-51" name="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-51"></a>        <span class="p">(</span><span class="mi">180</span><span class="p">,</span> <span class="mi">180</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>  <span class="c1"># nadir</span>
+<a id="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-52" name="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-52"></a>        <span class="p">(</span><span class="mi">180</span><span class="p">,</span> <span class="n">pitch</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>  <span class="c1"># oblique, at +Y</span>
+<a id="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-53" name="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-53"></a>        <span class="p">(</span><span class="mi">90</span><span class="p">,</span> <span class="n">pitch</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>  <span class="c1"># oblique, at +X</span>
+<a id="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-54" name="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-54"></a>        <span class="p">(</span><span class="mi">270</span><span class="p">,</span> <span class="n">pitch</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>  <span class="c1"># oblique, at -X</span>
+<a id="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-55" name="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-55"></a>        <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">pitch</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>  <span class="c1"># oblique, at -Y</span>
+<a id="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-56" name="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-56"></a>    <span class="p">)</span>
+<a id="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-57" name="geograypher.utils.example_data.create_camera_poses--source--__codelineno-0-57"></a>    <span class="k">return</span> <span class="n">r_vecs</span><span class="p">,</span> <span class="n">t_vecs</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="geograypher.utils.example_data.create_camera_set" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-function"></code>            <code class="highlight language-python"><span class="n">create_camera_set</span><span class="p">(</span><span class="n">image_folder</span><span class="p">,</span> <span class="n">cam_intrinsics</span><span class="o">=</span><span class="n">CAM_INTRINSICS</span><span class="p">,</span> <span class="n">r_vecs</span><span class="o">=</span><span class="n">R_VECS</span><span class="p">,</span> <span class="n">t_vecs</span><span class="o">=</span><span class="n">T_VECS</span><span class="p">,</span> <span class="n">local_to_epsg_4978_transform</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="n">lon_lats</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+<a href="#geograypher.utils.example_data.create_camera_set" class="headerlink" title="Permanent link">&para;</a></h4>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Create a camera set from per-camera rotations and translations.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>r_vecs</code>
+            </td>
+            <td>
+                  <code><span title="typing.Sequence">Sequence</span>[<span title="typing.Tuple">Tuple</span>[<span title="float">float</span>, <span title="float">float</span>, <span title="float">float</span>]]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Per-camera rotations in degrees, using the "ZXY" euler convention.</p>
+              </div>
+            </td>
+            <td>
+                  <code>R_VECS</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>t_vecs</code>
+            </td>
+            <td>
+                  <code><span title="typing.Sequence">Sequence</span>[<span title="typing.Tuple">Tuple</span>[<span title="float">float</span>, <span title="float">float</span>, <span title="float">float</span>]]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Per-camera translations in the local frame.</p>
+              </div>
+            </td>
+            <td>
+                  <code>T_VECS</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>cam_intrinsics</code>
+            </td>
+            <td>
+                  <code><span title="dict">dict</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Mapping from sensor ID to intrinsic parameters.</p>
+              </div>
+            </td>
+            <td>
+                  <code><span title="geograypher.utils.example_data.CAM_INTRINSICS">CAM_INTRINSICS</span></code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>image_folder</code>
+            </td>
+            <td>
+                  <code><span title="geograypher.constants.PATH_TYPE">PATH_TYPE</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Folder for the (not yet created) image files.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>local_to_epsg_4978_transform</code>
+            </td>
+            <td>
+                  <code><span title="numpy.ndarray">ndarray</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>4x4 transform from the local frame to
+earth-centered, earth-fixed coordinates. Defaults to identity.</p>
+              </div>
+            </td>
+            <td>
+                  <code><span title="numpy.eye">eye</span>(4)</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>lon_lats</code>
+            </td>
+            <td>
+                  <code><span title="list">list</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Per-camera (lon, lat) tuples. Required for operations that need
+geographic camera locations when the images do not have GPS EXIF data, such as chunked
+rendering. Defaults to None.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>geograypher/utils/example_data.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-170">170</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-171">171</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-172">172</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-173">173</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-174">174</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-175">175</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-176">176</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-177">177</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-178">178</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-179">179</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-180">180</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-181">181</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-182">182</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-183">183</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-184">184</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-185">185</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-186">186</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-187">187</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-188">188</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-189">189</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-190">190</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-191">191</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-192">192</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-193">193</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-194">194</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-195">195</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-196">196</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-197">197</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-198">198</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-199">199</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-200">200</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-201">201</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-202">202</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-203">203</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-204">204</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-205">205</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-206">206</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-207">207</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-208">208</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-209">209</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-210">210</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-211">211</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-212">212</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-213">213</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-214">214</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-215">215</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-216">216</a></span>
+<span class="normal"><a href="#geograypher.utils.example_data.create_camera_set--source--__codelineno-0-217">217</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-170" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-170"></a><span class="k">def</span><span class="w"> </span><span class="nf">create_camera_set</span><span class="p">(</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-171" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-171"></a>    <span class="n">image_folder</span><span class="p">:</span> <span class="n">PATH_TYPE</span><span class="p">,</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-172" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-172"></a>    <span class="n">cam_intrinsics</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="n">CAM_INTRINSICS</span><span class="p">,</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-173" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-173"></a>    <span class="n">r_vecs</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="n">R_VECS</span><span class="p">,</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-174" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-174"></a>    <span class="n">t_vecs</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="n">T_VECS</span><span class="p">,</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-175" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-175"></a>    <span class="n">local_to_epsg_4978_transform</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-176" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-176"></a>    <span class="n">lon_lats</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-177" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-177"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PhotogrammetryCameraSet</span><span class="p">:</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-178" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-178"></a><span class="w">    </span><span class="sd">"""Create a camera set from per-camera rotations and translations.</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-179" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-179"></a>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-180" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-180"></a><span class="sd">    Args:</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-181" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-181"></a><span class="sd">        r_vecs: Per-camera rotations in degrees, using the "ZXY" euler convention.</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-182" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-182"></a><span class="sd">        t_vecs: Per-camera translations in the local frame.</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-183" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-183"></a><span class="sd">        cam_intrinsics (dict): Mapping from sensor ID to intrinsic parameters.</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-184" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-184"></a><span class="sd">        image_folder (PATH_TYPE): Folder for the (not yet created) image files.</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-185" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-185"></a><span class="sd">        local_to_epsg_4978_transform (np.ndarray, optional): 4x4 transform from the local frame to</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-186" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-186"></a><span class="sd">            earth-centered, earth-fixed coordinates. Defaults to identity.</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-187" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-187"></a><span class="sd">        lon_lats (list, optional): Per-camera (lon, lat) tuples. Required for operations that need</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-188" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-188"></a><span class="sd">            geographic camera locations when the images do not have GPS EXIF data, such as chunked</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-189" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-189"></a><span class="sd">            rendering. Defaults to None.</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-190" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-190"></a><span class="sd">    """</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-191" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-191"></a>    <span class="c1"># Create 4x4 transforms</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-192" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-192"></a>    <span class="n">cam_to_world_transforms</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-193" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-193"></a>    <span class="k">for</span> <span class="n">r_vec</span><span class="p">,</span> <span class="n">t_vec</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">r_vecs</span><span class="p">,</span> <span class="n">t_vecs</span><span class="p">):</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-194" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-194"></a>        <span class="n">r_mat</span> <span class="o">=</span> <span class="n">Rotation</span><span class="o">.</span><span class="n">from_euler</span><span class="p">(</span><span class="s2">"ZXY"</span><span class="p">,</span> <span class="n">r_vec</span><span class="p">,</span> <span class="n">degrees</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">as_matrix</span><span class="p">()</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-195" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-195"></a>        <span class="n">transform</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-196" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-196"></a>        <span class="n">transform</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="p">:</span><span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="n">r_mat</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-197" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-197"></a>        <span class="n">transform</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="n">t_vec</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-198" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-198"></a>        <span class="n">cam_to_world_transforms</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">transform</span><span class="p">)</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-199" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-199"></a>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-200" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-200"></a>    <span class="n">image_folder</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">image_folder</span><span class="p">)</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-201" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-201"></a>    <span class="n">image_folder</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-202" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-202"></a>    <span class="c1"># Note that these files do not exist yet, but will be later created</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-203" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-203"></a>    <span class="n">image_filenames</span> <span class="o">=</span> <span class="p">[</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-204" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-204"></a>        <span class="n">Path</span><span class="p">(</span><span class="n">image_folder</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"img_</span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s2">03d</span><span class="si">}</span><span class="s2">.png"</span><span class="p">)</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-205" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-205"></a>        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">cam_to_world_transforms</span><span class="p">))</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-206" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-206"></a>    <span class="p">]</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-207" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-207"></a>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-208" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-208"></a>    <span class="n">camera_set</span> <span class="o">=</span> <span class="n">PhotogrammetryCameraSet</span><span class="p">(</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-209" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-209"></a>        <span class="n">cam_to_world_transforms</span><span class="o">=</span><span class="n">cam_to_world_transforms</span><span class="p">,</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-210" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-210"></a>        <span class="n">intrinsic_params_per_sensor_type</span><span class="o">=</span><span class="n">cam_intrinsics</span><span class="p">,</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-211" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-211"></a>        <span class="n">image_folder</span><span class="o">=</span><span class="n">image_folder</span><span class="p">,</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-212" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-212"></a>        <span class="n">image_filenames</span><span class="o">=</span><span class="n">image_filenames</span><span class="p">,</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-213" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-213"></a>        <span class="n">lon_lats</span><span class="o">=</span><span class="n">lon_lats</span><span class="p">,</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-214" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-214"></a>        <span class="n">local_to_epsg_4978_transform</span><span class="o">=</span><span class="n">local_to_epsg_4978_transform</span><span class="p">,</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-215" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-215"></a>    <span class="p">)</span>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-216" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-216"></a>
+<a id="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-217" name="geograypher.utils.example_data.create_camera_set--source--__codelineno-0-217"></a>    <span class="k">return</span> <span class="n">camera_set</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
 
 
 
@@ -1916,6 +2440,29 @@
 
     
     
+    
+      
+  <span class="md-source-file__fact">
+    
+      
+  <span class="md-icon" title="Contributors">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"/></svg>
+  </span>
+  <span>GitHub</span>
+
+    
+    <nav>
+      
+        <a href="https://github.com/russelldj" class="md-author" title="@russelldj">
+          
+          <img src="https://avatars.githubusercontent.com/u/29384527?v=4&size=72" alt="russelldj">
+        </a>
+      
+      
+      
+    </nav>
+  </span>
+
     
   </aside>
 
