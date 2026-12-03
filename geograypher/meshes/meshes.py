@@ -65,6 +65,7 @@ class TexturedPhotogrammetryMesh:
             gpd.GeoDataFrame, Polygon, MultiPolygon, PATH_TYPE, None
         ] = None,
         ROI_buffer_meters: float = 0,
+        pix2face_plotter: typing.Union[pv.Plotter, None] = None,
         log_level: str = "INFO",
     ):
         """
@@ -98,6 +99,10 @@ class TexturedPhotogrammetryMesh:
             ROI_buffer_meters (float, optional):
                 Buffer the cropped region by this distance. For more information see
                 `select_mesh_ROI`. Defaults to 0.
+            pix2face_plotter (pv.Plotter, optional):
+                A plotter instance used for pix2face rendering which can be provided to avoid the
+                memory footprint of creating multiple plotters. If not provided, a new one is created.
+                Defaults to None.
             log_level (str, optional):
                 Controls what severity of messages are logged. Defaults to "INFO".
         """
@@ -111,7 +116,15 @@ class TexturedPhotogrammetryMesh:
         # Create the plotter that will later be used to compute correspondences between pixels
         # and the mesh. Note that this is only done to prevent a memory leak from creating multiple
         # plotters. See https://github.com/pyvista/pyvista/issues/2252
-        self.pix2face_plotter = create_pv_plotter(off_screen=True)
+        if pix2face_plotter is None:
+            self.pix2face_plotter = create_pv_plotter(off_screen=True)
+        elif isinstance(pix2face_plotter, pv.Plotter):
+            self.pix2face_plotter = pix2face_plotter
+        else:
+            raise ValueError(
+                f"Plotter was provided but was {type(pix2face_plotter)} instead of pv.Plotter"
+            )
+
         self.face_polygons_cache = {}
         self.face_2d_3d_ratios_cache = {}
 
