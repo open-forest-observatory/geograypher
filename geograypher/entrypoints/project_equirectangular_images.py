@@ -1,7 +1,8 @@
 import argparse
 import json
+import math
 from pathlib import Path
-from typing import Tuple
+from typing import Tuple, Union
 
 import geopandas as gpd
 import numpy as np
@@ -10,7 +11,7 @@ from matplotlib import pyplot as plt
 
 from geograypher.cameras.rig_cameras import create_rig_cameras_from_equirectangular
 from geograypher.cameras.segmentor import SegmentorPhotogrammetryCameraSet
-from geograypher.constants import EARTH_CENTERED_EARTH_FIXED_CRS
+from geograypher.constants import EARTH_CENTERED_EARTH_FIXED_CRS, PATH_TYPE
 from geograypher.meshes.derived_meshes import TexturedPhotogrammetryMeshChunked
 from geograypher.predictors.derived_segmentors import LookUpSegmentor
 from geograypher.utils.geospatial import convert_CRS_3D_points
@@ -27,6 +28,8 @@ GOPRO_MAX_2_RIG = {
 }
 AGGREGATE_IMAGE_SCALE = 0.25
 ROI_BUFFER_METERS = 5
+N_IMAGES_PER_CLUSTER = 200
+CHUNK_BUFFER_RADIUS_METERS = 15.0
 
 
 def _json_arg(value):
@@ -141,8 +144,14 @@ def parse_args():
     parser.add_argument(
         "--ROI-buffer-meters",
         default=ROI_BUFFER_METERS,
-        help="Retain the mesh within this horizontal distance of a camera",
+        help="Retain the mesh within this horizontal distance of a camera for each chunk",
         type=float,
+    )
+    parser.add_argument(
+        "--n-images-per-cluster",
+        type=int,
+        default=N_IMAGES_PER_CLUSTER,
+        help="Break the mesh into clusters for aggregation such that each cluster has approximately this many (perspective) images",
     )
     return parser.parse_args()
 
@@ -155,7 +164,7 @@ def save_visualizations(
     predicted_face_classes: np.array,
     vis_mesh_path: Path,
     vis_cameras_path: Path,
-    predicted_face_classes_savefile: Path | None = None,
+    predicted_face_classes_savefile: Union[Path, None] = None,
 ):
     """Save visualizations of the scene as meshes
 
@@ -175,7 +184,6 @@ def save_visualizations(
     pymesh.points -= np.array([mesh_shift[0], mesh_shift[1], 0])
     # Remove the previous coloring
     assert pymesh.n_cells == len(predicted_face_classes)
-    del pymesh.point_data["RGB"]
 
     # Colormap the values
     colors = plt.colormaps["tab10"](predicted_face_classes.squeeze() / 10)
@@ -217,23 +225,45 @@ def save_visualizations(
 
 
 def project_equirectangular_images(
-    mesh_file,
-    mesh_metadata_file,
-    cameras_file,
-    original_image_folder,
-    predicted_image_labels_folder,
-    rig_camera_def,
-    rig_orientations,
-    resampled_format_str,
-    vis,
-    ids_to_labels,
+    mesh_file: PATH_TYPE,
+    mesh_metadata_file: PATH_TYPE,
+    cameras_file: PATH_TYPE,
+    original_image_folder: PATH_TYPE,
+    predicted_image_labels_folder: PATH_TYPE,
+    rig_camera_def: dict,
+    rig_orientations: dict,
+    resampled_format_str: str,
+    vis: bool,
+    ids_to_labels: dict,
     image_folder=None,
     aggregate_image_scale=AGGREGATE_IMAGE_SCALE,
     ROI_buffer_meters=ROI_BUFFER_METERS,
     vis_mesh_path=None,
     vis_cameras_path=None,
     predicted_face_classes_savefile=None,
+    n_images_per_cluster=N_IMAGES_PER_CLUSTER,
 ):
+    """_summary_
+
+    Args:
+        mesh_file (PATH_TYPE): _description_
+        mesh_metadata_file (PATH_TYPE): _description_
+        cameras_file (PATH_TYPE): _description_
+        original_image_folder (PATH_TYPE): _description_
+        predicted_image_labels_folder (PATH_TYPE): _description_
+        rig_camera_def (dict): _description_
+        rig_orientations (dict): _description_
+        resampled_format_str (str): _description_
+        vis (bool): _description_
+        ids_to_labels (dict): _description_
+        image_folder (_type_, optional): _description_. Defaults to None.
+        aggregate_image_scale (_type_, optional): _description_. Defaults to AGGREGATE_IMAGE_SCALE.
+        ROI_buffer_meters (_type_, optional): _description_. Defaults to ROI_BUFFER_METERS.
+        vis_mesh_path (_type_, optional): _description_. Defaults to None.
+        vis_cameras_path (_type_, optional): _description_. Defaults to None.
+        predicted_face_classes_savefile (_type_, optional): _description_. Defaults to None.
+        n_images_per_cluster (_type_, optional): _description_. Defaults to N_IMAGES_PER_CLUSTER.
+    """
     # The mesh file format does not support metadata so it is saved in a sidecar file. Since the
     # values of geospatial coordinates are large, quantization from the limits of float precision
     # have a noticable impact. To counteract this, the mesh is saved with zero-centered coordinates,
@@ -271,7 +301,7 @@ def project_equirectangular_images(
         ROI.plot()
         plt.show()
 
-    # Load the mesh, clipped to 25 meters from the camera locations. Once it's loaded, show it.
+    # Load the mesh, clipped to the buffer meters from the camera locations. Once it's loaded, show it.
     mesh = TexturedPhotogrammetryMeshChunked(
         mesh_file,
         input_CRS=mesh_CRS,
@@ -307,14 +337,17 @@ def project_equirectangular_images(
         camera_set, segmentor=segmentor
     )
 
+    # Determine the number of clusters such that each has roughly the requested number of images
+    n_clusters = int(math.ceil(len(camera_set) / n_images_per_cluster))
+
     # Here the labels are finally projected to the mesh using techniques from computer graphics.
     # Under the hood, this is performed with the OpenGL rendering stack.
     aggregated_face_labels, _ = mesh.aggregate_projected_images(
         segmentor_camera_set,
         aggregate_img_scale=aggregate_image_scale,
         apply_distortion=False,
-        n_clusters=20,
-        buffer_dist_meters=7.5,
+        n_clusters=n_clusters,
+        buffer_dist_meters=ROI_buffer_meters,
     )
     predicted_face_classes = find_argmax_nonzero_value(
         aggregated_face_labels, keepdims=True
