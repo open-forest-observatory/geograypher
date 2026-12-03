@@ -20,12 +20,12 @@ from geograypher.constants import EARTH_CENTERED_EARTH_FIXED_CRS
 from geograypher.meshes.derived_meshes import TexturedPhotogrammetryMeshChunked
 from geograypher.meshes.meshes import TexturedPhotogrammetryMesh
 from geograypher.utils.example_data import (
+    CAM_INTRINSICS,
+    R_VECS,
+    T_VECS,
     create_camera_set,
     create_non_overlapping_points,
     create_scene_mesh,
-    R_VECS,
-    T_VECS,
-    CAM_INTRINSICS,
 )
 
 # Scene parameters, matching examples/concept_figure.ipynb
