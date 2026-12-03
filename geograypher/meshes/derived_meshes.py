@@ -144,6 +144,7 @@ class TexturedPhotogrammetryMeshChunked(TexturedPhotogrammetryMesh):
                 texture=sub_mesh_texture,
                 input_CRS=self.CRS,
                 IDs_to_labels=IDs_to_labels,
+                pix2face_plotter=self.pix2face_plotter,
             )
 
             # Return the submesh as a Textured Photogrammetry Mesh, the subset of cameras, and the
@@ -213,10 +214,7 @@ class TexturedPhotogrammetryMeshChunked(TexturedPhotogrammetryMesh):
             for render_item in render_gen:
                 yield render_item
 
-            # This is another attempt to free memory
-            sub_mesh_TPM.pix2face_plotter.deep_clean()
-            # There's a strange memory leak, I think it may be because of the sub-mesh sticking around
-            print("About to delete sub mesh")
+            # Delete the unused sub-mesh to avoid memory leakage
             del sub_mesh_TPM
 
     def aggregate_projected_images(
