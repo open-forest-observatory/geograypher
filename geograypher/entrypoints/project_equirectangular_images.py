@@ -53,7 +53,7 @@ def parse_args():
         "--aggregate-image-scale",
         type=float,
         default=AGGREGATE_IMAGE_SCALE,
-        help="Aggregate images at this scale resolution",
+        help="Images are downsampled to this fraction of the original resolution before projecting. Lower values improve runtime but may have a modest decrease in quality.",
     )
     parser.add_argument(
         "--ids-to-labels",
@@ -68,60 +68,62 @@ def parse_args():
             6: "MA",
             7: "SK",
         },
-        help="Mapping from integer class IDs to label names, as a JSON string or path to a JSON file",
+        help="A dictionary mapping from integer class IDs to human readable class names. Provided as a JSON string or path to a JSON file.",
     )
     parser.add_argument(
         "--cameras-file",
         type=Path,
-        help="Path to the camera data from metashape",
+        help="Path to the Metashape-produced cameras file",
     )
     parser.add_argument(
         "--mesh-file",
         type=Path,
-        help="Path to the mesh data from metashape",
+        help="Path to the input mesh file",
     )
     parser.add_argument(
         "--mesh-metadata-file",
         type=Path,
-        help="Path to the mesh metadata from metashape",
+        help="Path to the Metashape-produced metadata file specifying the CRS and spatial offset.",
     )
     parser.add_argument(
         "--image-folder",
         type=Path,
-        help="Path to the images, resampled to frame camera representations",
+        help="Path to the images corresponding to the predictions. Only used for per-image visualizations.",
     )
     parser.add_argument(
         "--predicted-image-labels-folder",
         type=Path,
-        help="Path to the corresponding semantic segmentation predictions for the images",
+        help="Path to the folder of per-image segmentation masks, represented as a one-channel image.",
     )
     parser.add_argument(
         "--original-image-folder",
-        help="The location of the images when photogrammetry was run. Do not update this unless you use completely new photogrammetry data.",
+        help="The location of the images when Metashape was run. Synonymous with the leading path in the image paths contained in the cameras file.",
     )
     parser.add_argument(
         "--vis-mesh-path",
         type=Path,
-        help="Output path for the labeled mesh",
+        help="If provided, save out a mesh to this path, cropped based on the ROI and colored with the predicted classes.",
     )
     parser.add_argument(
         "--vis-cameras-path",
         type=Path,
-        help="Output path for the camera rig visualization mesh",
+        help="If provided, save out a mesh representing the location and orientation of the cameras. Note that it will be a collection of cubes, each representing six camera frustums capturing the whole field of view of the equirectangular image.",
     )
     parser.add_argument(
         "--predicted-face-classes-savefile",
         type=Path,
-        help="Output path for predicted class per face, as a .npy file.",
+        help="If provided, save out a .npy array of per-face predictions, represented as the integer ID of the most commonly predicted class.",
     )
     parser.add_argument(
-        "--vis", action="store_true", help="Show intermediate visualizations"
+        "--vis",
+        action="store_true",
+        help="Show both intermediate and final outputs to screen.",
     )
     parser.add_argument(
         "--rig-camera-def",
         type=_json_arg,
         default=GOPRO_MAX_2_RIG,
-        help="Intrinsics of the perspective rig camera, as a JSON string or path to a JSON file",
+        help='A dict with "f", "cx", "cy", "image_width" and "image_height" keys. This defines the parameters of the synthetic camera. Note that since this is synthetic, it\'s common for cx and cy to be zero. Provided as a JSON string or path to a JSON file.',
     )
     parser.add_argument(
         "--rig-orientations",
@@ -134,24 +136,24 @@ def parse_args():
             {"yaw_deg": 0.0, "pitch_deg": -90.0, "roll_deg": 0.0},
             {"yaw_deg": 0.0, "pitch_deg": 90.0, "roll_deg": 0.0},
         ],
-        help="List of rig camera orientations (yaw_deg, pitch_deg, roll_deg), as a JSON string or path to a JSON file",
+        help='A list of dicts where each one has the keys "roll_deg", "pitch_deg", and "yaw_deg". Each dict indicates the rotation of a given camera in the rig. The center of the equirectangular image corresponds to zero roll. Provided as a JSON string or path to a JSON file.',
     )
     parser.add_argument(
         "--resampled-format-str",
         default="_fov90_yaw{yaw_deg:.0f}_pitch{pitch_deg:.0f}",
-        help="Format string for the filename suffix of the resampled perspective images",
+        help='A format string that accepts named arguments "roll_deg", "pitch_deg", and "yaw_deg". The result of this string should be concatenated to the original equirectangular image filename (before the extension) to obtain the filename of the perspective image.',
     )
     parser.add_argument(
         "--ROI-buffer-meters",
         default=ROI_BUFFER_METERS,
-        help="Retain the mesh within this horizontal distance of a camera for each chunk",
+        help="Each chunk of cameras crops the mesh to this distance around it in x,y.",
         type=float,
     )
     parser.add_argument(
         "--n-images-per-cluster",
         type=int,
         default=N_IMAGES_PER_CLUSTER,
-        help="Break the mesh into clusters for aggregation such that each cluster has approximately this many (perspective) images",
+        help="Use this many images per spatial cluster.",
     )
     return parser.parse_args()
 
@@ -233,8 +235,8 @@ def project_equirectangular_images(
     rig_camera_def: dict,
     rig_orientations: dict,
     resampled_format_str: str,
-    vis: bool,
     ids_to_labels: dict,
+    vis: bool = False,
     image_folder=None,
     aggregate_image_scale=AGGREGATE_IMAGE_SCALE,
     ROI_buffer_meters=ROI_BUFFER_METERS,
@@ -243,26 +245,63 @@ def project_equirectangular_images(
     predicted_face_classes_savefile=None,
     n_images_per_cluster=N_IMAGES_PER_CLUSTER,
 ):
-    """_summary_
+    """
+    Project segmentations from cube-mapped equirectangular images onto the mesh. This uses
+    spatial chunking by default since the under-canopy setting where these cameras are used
+    frequently result if large meshes with many faces within the field of view. The results can be
+    saved out a per-face labels or colorized meshes, with an additional file visualizing the
+    location of the cameras.
 
     Args:
-        mesh_file (PATH_TYPE): _description_
-        mesh_metadata_file (PATH_TYPE): _description_
-        cameras_file (PATH_TYPE): _description_
-        original_image_folder (PATH_TYPE): _description_
-        predicted_image_labels_folder (PATH_TYPE): _description_
-        rig_camera_def (dict): _description_
-        rig_orientations (dict): _description_
-        resampled_format_str (str): _description_
-        vis (bool): _description_
-        ids_to_labels (dict): _description_
-        image_folder (_type_, optional): _description_. Defaults to None.
-        aggregate_image_scale (_type_, optional): _description_. Defaults to AGGREGATE_IMAGE_SCALE.
-        ROI_buffer_meters (_type_, optional): _description_. Defaults to ROI_BUFFER_METERS.
-        vis_mesh_path (_type_, optional): _description_. Defaults to None.
-        vis_cameras_path (_type_, optional): _description_. Defaults to None.
-        predicted_face_classes_savefile (_type_, optional): _description_. Defaults to None.
-        n_images_per_cluster (_type_, optional): _description_. Defaults to N_IMAGES_PER_CLUSTER.
+        mesh_file (PATH_TYPE):
+            Path to the input mesh file
+        mesh_metadata_file (PATH_TYPE):
+            Path to the Metashape-produce metadata file specifying the CRS and spatial offset.
+        cameras_file (PATH_TYPE):
+            Path to the Metashape-produced cameras file
+        original_image_folder (PATH_TYPE):
+            The location of the images when Metashape was run. Synonomous with the leading path in
+            the image paths contained in the cameras file.
+        predicted_image_labels_folder (PATH_TYPE):
+            Path to the folder of per-image segmentation masks, represented as a one-channel image.
+        rig_camera_def (dict):
+            A dict with "f", "cx", "cy", "image_width" and "image_height" keys. This defines the
+            parameters of the synthetic camera. Note that since this is synthetic, it's common for
+            cx and cy to be zero.
+        rig_orientations (List[Dict[str, float]]):
+            A list of dicts where each one has the keys "roll_deg", "pitch_deg", and "yaw_deg".
+            Each dict indicates the rotation of a given camera in the rig. The center of the
+            equirectangular image corresponds to zero roll.
+        resampled_format_str (str):
+            A format string that accepts named arguments "roll_deg", "pitch_deg", and "yaw_deg". The
+            result of this string should be concatenated to the original equirectangular image
+            filename (before the extension) to obtain the filename of the perspective image.
+        vis (bool):
+            Show both intermediate and final outputs to screen.
+        ids_to_labels (dict):
+            A dictionary mapping from integer class IDs to human readable class names.
+        image_folder (_type_, optional):
+            Path to the images corresponding to the predictions. Only used for per-image
+            visualizations. Defaults to None.
+        aggregate_image_scale (_type_, optional):
+            Images are downsampled to this fraction of the original resolution before projecting.
+            Lower values improve runtime but may have a modest decrease in quality. Defaults to
+            AGGREGATE_IMAGE_SCALE.
+        ROI_buffer_meters (_type_, optional):
+            Each chunk of camera selects crops the mesh to this distance around it in x,y. Defaults
+            to ROI_BUFFER_METERS.
+        vis_mesh_path (_type_, optional):
+            If provided, save out a mesh to this path, cropped based on the ROI and colored with the
+            predicted classes. Defaults to None.
+        vis_cameras_path (_type_, optional):
+            If provided, save out a mesh representing the location and orientation of the cameras.
+            Note that it will be a collection of cubes, each representing six camera frustms
+            capturing the whole field of view of the equirectangular image. Defaults to None.
+        predicted_face_classes_savefile (_type_, optional):
+            If provided, save out a .npy array of per-face predictions, represented as the integer
+            ID of the most commonly predicted class. Defaults to None.
+        n_images_per_cluster (_type_, optional):
+            Use this many images per spatial cluster. Defaults to N_IMAGES_PER_CLUSTER.
     """
     # The mesh file format does not support metadata so it is saved in a sidecar file. Since the
     # values of geospatial coordinates are large, quantization from the limits of float precision
