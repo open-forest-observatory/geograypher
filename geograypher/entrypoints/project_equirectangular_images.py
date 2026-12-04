@@ -50,54 +50,51 @@ def parse_args():
         description="Project semantic segmentation predictions from equirectangular (360 degree) imagery onto a photogrammetry mesh."
     )
     parser.add_argument(
+        "--cameras-file",
+        type=Path,
+        help="Path to the Metashape-produced cameras file",
+        required=True,
+    )
+    parser.add_argument(
+        "--mesh-file",
+        type=Path,
+        help="Path to the input mesh file",
+        required=True,
+    )
+    parser.add_argument(
+        "--mesh-metadata-file",
+        type=Path,
+        help="Path to the Metashape-produced metadata file specifying the CRS and spatial offset.",
+        required=True,
+    )
+    parser.add_argument(
+        "--ids-to-labels",
+        type=_ids_to_labels_arg,
+        required=True,
+        help="A dictionary mapping from integer class IDs to human readable class names. Provided as a JSON string or path to a JSON file.",
+    )
+    parser.add_argument(
         "--aggregate-image-scale",
         type=float,
         default=AGGREGATE_IMAGE_SCALE,
         help="Images are downsampled to this fraction of the original resolution before projecting. Lower values improve runtime but may have a modest decrease in quality.",
     )
     parser.add_argument(
-        "--ids-to-labels",
-        type=_ids_to_labels_arg,
-        default={
-            0: "BO",
-            1: "CR",
-            2: "SH",
-            3: "HE",
-            4: "GR",
-            5: "LO",
-            6: "MA",
-            7: "SK",
-        },
-        help="A dictionary mapping from integer class IDs to human readable class names. Provided as a JSON string or path to a JSON file.",
+        "--predicted-image-labels-folder",
+        type=Path,
+        help="Path to the folder of per-image segmentation masks, represented as a one-channel image.",
+        required=True
     )
     parser.add_argument(
-        "--cameras-file",
+        "--original-image-folder",
         type=Path,
-        help="Path to the Metashape-produced cameras file",
-    )
-    parser.add_argument(
-        "--mesh-file",
-        type=Path,
-        help="Path to the input mesh file",
-    )
-    parser.add_argument(
-        "--mesh-metadata-file",
-        type=Path,
-        help="Path to the Metashape-produced metadata file specifying the CRS and spatial offset.",
+        help="The location of the images when Metashape was run. Synonymous with the leading path in the image paths contained in the cameras file.",
+        required=True
     )
     parser.add_argument(
         "--image-folder",
         type=Path,
         help="Path to the images corresponding to the predictions. Only used for per-image visualizations.",
-    )
-    parser.add_argument(
-        "--predicted-image-labels-folder",
-        type=Path,
-        help="Path to the folder of per-image segmentation masks, represented as a one-channel image.",
-    )
-    parser.add_argument(
-        "--original-image-folder",
-        help="The location of the images when Metashape was run. Synonymous with the leading path in the image paths contained in the cameras file.",
     )
     parser.add_argument(
         "--vis-mesh-path",
