@@ -83,13 +83,13 @@ def parse_args():
         "--predicted-image-labels-folder",
         type=Path,
         help="Path to the folder of per-image segmentation masks, represented as a one-channel image.",
-        required=True
+        required=True,
     )
     parser.add_argument(
         "--original-image-folder",
         type=Path,
         help="The location of the images when Metashape was run. Synonymous with the leading path in the image paths contained in the cameras file.",
-        required=True
+        required=True,
     )
     parser.add_argument(
         "--image-folder",
